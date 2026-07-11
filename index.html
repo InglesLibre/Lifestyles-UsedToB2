@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifestyles - FCE Speaking Practice</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #044a73;
+    }
+
+    .presentation {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #065e93;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      padding: 20px 28px;
+      overflow: hidden;
+    }
+
+    #slides {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow: visible;
+      border-radius: 16px;
+      height: calc(100% - 20px);
+      width: 100%;
+      position: relative;
+      transition: transform 0.4s ease-in-out;
+      will-change: transform;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      padding: 24px 36px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #044a73 0%, #065e93 50%, #1a7ab5 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: #fdc20a;
+      border-radius: 3px;
+    }
+
+    /* Typography - large and legible */
+    .slide h1 {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+      color: #fdc20a;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .slide h2 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      border-bottom: 3px solid #fdc20a;
+      padding-bottom: 6px;
+      color: #fdc20a;
+    }
+    .slide h3 {
+      font-size: 1.6rem;
+      color: #fdc20a;
+      margin-bottom: 8px;
+    }
+    .slide h4 {
+      font-size: 1.2rem;
+      color: #fdc20a;
+      margin-bottom: 6px;
+    }
+    .slide p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #e6f0f7;
+      margin-bottom: 8px;
+    }
+    .slide ul, .slide ol {
+      margin-left: 24px;
+      color: #e6f0f7;
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+    .slide li {
+      margin-bottom: 4px;
+    }
+    .slide strong {
+      color: #fdc20a;
+    }
+    .slide em {
+      color: #fdc20a;
+      font-style: italic;
+    }
+
+    .slide img {
+      max-height: 200px;
+      width: auto;
+      margin: 6px auto 10px auto;
+      border-radius: 12px;
+      border: 2px solid #fdc20a;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      display: block;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .slide .content-box {
+      background: rgba(255,255,255,0.10);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 6px 0;
+      border: 1px solid rgba(253, 194, 10, 0.3);
+    }
+
+    .slide .highlight-box {
+      background: rgba(253, 194, 10, 0.12);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 6px 0;
+      border-left: 4px solid #fdc20a;
+    }
+
+    .slide .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 8px 0;
+    }
+    .slide .practice-grid .col {
+      background: rgba(255,255,255,0.06);
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(253, 194, 10, 0.2);
+    }
+
+    .slide table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 6px 0;
+      border: 1px solid rgba(253, 194, 10, 0.2);
+    }
+    .slide table th {
+      background: rgba(253, 194, 10, 0.2);
+      color: #fdc20a;
+      padding: 8px 14px;
+      text-align: left;
+      font-size: 1rem;
+    }
+    .slide table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #e6f0f7;
+      font-size: 0.95rem;
+    }
+    .slide table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Navigation buttons - fixed at bottom of each slide */
+    .slide .slide-nav {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 14px;
+      flex-shrink: 0;
+    }
+    .slide .slide-nav button {
+      background: #fdc20a;
+      color: #065e93;
+      border: none;
+      padding: 10px 32px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      margin: 0 8px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s;
+      min-width: 120px;
+    }
+    .slide .slide-nav button:hover {
+      background: #e6b008;
+    }
+    .slide .slide-nav button:active {
+      transform: scale(0.95);
+    }
+
+    .slide.teacher-notes {
+      background: rgba(255,255,255,0.05);
+      border: 2px solid #fdc20a;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .slide h1 { font-size: 2.2rem; }
+      .slide h2 { font-size: 1.8rem; }
+      .slide h3 { font-size: 1.3rem; }
+      .slide p, .slide ul, .slide ol { font-size: 0.95rem; }
+      .slide .slide-nav button { padding: 8px 24px; font-size: 0.95rem; min-width: 100px; }
+      .slide img { max-height: 160px; }
+    }
+    @media (max-width: 768px) {
+      .presentation { padding: 12px 16px; }
+      .slide { padding: 16px 20px; }
+      .slide h1 { font-size: 1.8rem; }
+      .slide h2 { font-size: 1.5rem; }
+      .slide h3 { font-size: 1.1rem; }
+      .slide h4 { font-size: 1rem; }
+      .slide p, .slide ul, .slide ol { font-size: 0.85rem; }
+      .slide .practice-grid { grid-template-columns: 1fr; }
+      .slide .slide-nav button { padding: 6px 16px; font-size: 0.85rem; min-width: 80px; }
+      .slide img { max-height: 120px; }
+    }
+    @media (max-width: 480px) {
+      .presentation { padding: 8px 10px; }
+      .slide { padding: 12px 14px; }
+      .slide h1 { font-size: 1.4rem; }
+      .slide h2 { font-size: 1.2rem; }
+      .slide p, .slide ul, .slide ol { font-size: 0.75rem; }
+      .slide .slide-nav button { padding: 4px 12px; font-size: 0.75rem; min-width: 60px; }
+      .slide img { max-height: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation">
+    <div id="slides">
+
+      <!-- SLIDE 1: Title and Icebreaker -->
+      <section class="slide active">
+        <h1>Lifestyles</h1>
+        <h2 style="border-bottom: none; font-size: 1.8rem; color: #e6f0f7; border-bottom: 2px solid #fdc20a; padding-bottom: 6px;">FCE Speaking Practice: Part 1 and Part 2</h2>
+        <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Lifestyles1.png" alt="People in different lifestyles and daily routines">
+        <p style="font-size: 1.2rem; text-align: center;"><strong>Icebreaker:</strong> Discuss these questions with a partner.</p>
+        <div class="content-box">
+          <p><strong>1.</strong> What do you usually do at the weekend?</p>
+          <p><strong>2.</strong> Describe your morning routine before you go to school, college, or work.</p>
+          <p><strong>3.</strong> Do you ever meet up with your friends on weekday evenings?</p>
+          <p><strong>4.</strong> What is your favourite weekday?</p>
+          <p><strong>5.</strong> What did you do yesterday evening?</p>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: FCE Speaking Part 1 Questions -->
+      <section class="slide">
+        <h2>FCE Speaking Part 1: Daily Routines</h2>
+        <p>Work with a partner. Discuss these questions. Try to use adverbs of frequency and past habits.</p>
+        <div class="content-box">
+          <p><strong>1.</strong> What do you usually do at the weekend?</p>
+          <p><strong>2.</strong> Describe your morning routine before you go to school, college, or work.</p>
+          <p><strong>3.</strong> Do you ever meet up with your friends on weekday evenings?</p>
+          <p><strong>4.</strong> What is your favourite weekday?</p>
+          <p><strong>5.</strong> What did you do yesterday evening?</p>
+        </div>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Useful Language for Part 1</p>
+          <ul>
+            <li><strong>Adverbs:</strong> always, usually, often, sometimes, rarely, never</li>
+            <li><strong>Past habits:</strong> used to, would</li>
+            <li><strong>Present routines:</strong> present simple</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Grammar Focus - Adverbs of Frequency -->
+      <section class="slide">
+        <h2>Grammar Focus: Adverbs of Frequency</h2>
+        <p>We use adverbs of frequency to say how often we do things. They go <strong>before</strong> the main verb but <strong>after</strong> the verb <em>to be</em>.</p>
+        <div class="content-box">
+          <p style="font-weight: 600; color: #fdc20a;">Examples:</p>
+          <ul>
+            <li><em>I <strong>always</strong> drink coffee in the morning.</em></li>
+            <li><em>She <strong>usually</strong> goes to the gym after work.</em></li>
+            <li><em>They <strong>sometimes</strong> eat out on Fridays.</em></li>
+            <li><em>He <strong>rarely</strong> arrives late.</em></li>
+            <li><em>We <strong>never</strong> miss our weekly meeting.</em></li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Position:</p>
+          <ul>
+            <li><strong>Before</strong> main verb: <em>I <strong>often</strong> travel for work.</em></li>
+            <li><strong>After</strong> verb to be: <em>She <strong>is</strong> always <strong>on time</strong>.</em></li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Grammar Focus - Used to (with photo) -->
+      <section class="slide">
+        <h2>Grammar Focus: Used to</h2>
+        <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Lifestyles2.png" alt="Same person as a boy riding a bike and as a man riding a train to work">
+        <p>We use <strong>used to</strong> to talk about past habits or states that are no longer true.</p>
+        <div class="content-box">
+          <p style="font-weight: 600; color: #fdc20a;">Look at the photo and complete these sentences:</p>
+          <ul>
+            <li>When he was a boy, he <strong style="color: #fdc20a;">used to</strong> ride a bike to school.</li>
+            <li>Now, as a man, he <strong style="color: #fdc20a;">takes</strong> the train to work.</li>
+            <li>He <strong style="color: #fdc20a;">used to</strong> have a red bike.</li>
+            <li>He <strong style="color: #fdc20a;">didn't use to</strong> take the train.</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Form:</p>
+          <ul>
+            <li><strong>Affirmative:</strong> subject + used to + infinitive</li>
+            <li><strong>Negative:</strong> subject + didn't use to + infinitive</li>
+            <li><strong>Question:</strong> Did + subject + use to + infinitive?</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Used to - Controlled Practice -->
+      <section class="slide">
+        <h2>Used to: Controlled Practice</h2>
+        <p>Look at the photo of the man. Complete the sentences using <strong>used to</strong> or the present simple.</p>
+        <div class="content-box">
+          <p><strong>1.</strong> He __________ (ride) a bike to school, but now he __________ (take) the train.</p>
+          <p><strong>2.</strong> He __________ (have) a red bike. Now he __________ (have) a train pass.</p>
+          <p><strong>3.</strong> He __________ (not / take) the train when he was a boy.</p>
+          <p><strong>4.</strong> He __________ (go) to school by bike every day. Now he __________ (commute) by train.</p>
+          <p><strong>5.</strong> __________ he __________ (ride) a bike to school when he was young?</p>
+        </div>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Now write three sentences about your own past habits:</p>
+          <ul>
+            <li>I used to _________________________________.</li>
+            <li>I didn't use to _____________________________.</li>
+            <li>Did you use to ____________________________? Yes, I did. / No, I didn't.</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Used to - Free Practice -->
+      <section class="slide">
+        <h2>Used to: Free Practice</h2>
+        <p><strong>Task:</strong> Work with a partner. Look at the photo again. Discuss how the man's lifestyle has changed.</p>
+        <div class="practice-grid">
+          <div class="col">
+            <h4>His past (as a boy)</h4>
+            <ul>
+              <li>He used to ride a bike.</li>
+              <li>He used to have a red bike.</li>
+              <li>He used to go to school by bike.</li>
+              <li>He used to live near the school.</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>His present (as a man)</h4>
+            <ul>
+              <li>He takes the train to work.</li>
+              <li>He has a train pass.</li>
+              <li>He commutes to work every day.</li>
+              <li>He lives in the city.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Now discuss with your partner:</p>
+          <ul>
+            <li>What did you <strong>used to</strong> do when you were younger?</li>
+            <li>What do you do now instead?</li>
+            <li>How has your lifestyle changed?</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Grammar Focus - Would for Past Habits -->
+      <section class="slide">
+        <h2>Grammar Focus: Would for Past Habits</h2>
+        <p>We use <strong>would</strong> to talk about repeated actions in the past (not states).</p>
+        <div class="content-box">
+          <p style="font-weight: 600; color: #fdc20a;">Examples:</p>
+          <ul>
+            <li><em>When I was a child, I <strong>would</strong> visit my grandparents every summer.</em></li>
+            <li><em>He <strong>would</strong> always walk to school.</em></li>
+            <li><em>They <strong>would</strong> often have dinner together.</em></li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Used to vs. Would:</p>
+          <ul>
+            <li><strong>Used to</strong> = past habits AND states: <em>I used to have a car.</em> (state)</li>
+            <li><strong>Would</strong> = past habits ONLY (actions): <em>I would drive to work every day.</em> (action)</li>
+            <li><strong>Would</strong> is NOT used for states: <em>I would have a car.</em> (incorrect)</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Grammar Focus - Be Used to / Get Used to -->
+      <section class="slide">
+        <h2>Grammar Focus: Be Used to / Get Used to</h2>
+        <p><strong>Be used to</strong> = accustomed to (a state). <strong>Get used to</strong> = become accustomed to (a process).</p>
+        <div class="content-box">
+          <p style="font-weight: 600; color: #fdc20a;">Examples:</p>
+          <ul>
+            <li><em>She <strong>is used to</strong> working long hours.</em> (she is accustomed to it)</li>
+            <li><em>I <strong>am getting used to</strong> the new software.</em> (I am becoming accustomed)</li>
+            <li><em>They <strong>are used to</strong> the cold weather.</em> (state)</li>
+            <li><em>He <strong>will get used to</strong> the new routine.</em> (future process)</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Form:</p>
+          <ul>
+            <li><strong>Be used to</strong> + noun / gerund (verb+ing)</li>
+            <li><strong>Get used to</strong> + noun / gerund (verb+ing)</li>
+            <li>These are NOT the same as <em>used to</em> (past habit).</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Grammar Comparison Table -->
+      <section class="slide">
+        <h2>Grammar Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Structure</th>
+              <th>Use</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Adverbs of Frequency</strong></td>
+              <td>How often we do things (present)</td>
+              <td><em>I always drink coffee.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Used to</strong></td>
+              <td>Past habits AND states (no longer true)</td>
+              <td><em>I used to live in London.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Would</strong></td>
+              <td>Past habits ONLY (repeated actions)</td>
+              <td><em>I would visit my grandma.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Be used to</strong></td>
+              <td>Accustomed to (present state)</td>
+              <td><em>I am used to working late.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Get used to</strong></td>
+              <td>Becoming accustomed (process)</td>
+              <td><em>I am getting used to it.</em></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="highlight-box">
+          <p style="font-weight: 600; color: #fdc20a;">Key Point:</p>
+          <ul>
+            <li><strong>Used to</strong> (past) is not the same as <strong>Be used to</strong> (present accustomed)</li>
+            <li><strong>Would</strong> only for repeated actions, not states</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: FCE Speaking Part 2 - Photo 1 -->
+      <section class="slide">
+        <h2>FCE Speaking Part 2: Photo 1</h2>
+        <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Part2Photo1.png" alt="Split image: Woman eating at desk and fashion model on runway">
+        <p><strong>Question:</strong> <em>What might the people find difficult about their lifestyles?</em></p>
+        <div class="content-box">
+          <p><strong>Task:</strong> Work with a partner. Compare the two photos. Discuss what might be difficult about each person's lifestyle.</p>
+          <p><strong>Things to consider:</strong></p>
+          <ul>
+            <li>Work environment and conditions</li>
+            <li>Physical demands</li>
+            <li>Work-life balance</li>
+            <li>Pressure and stress</li>
+            <li>Social life and relationships</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: FCE Speaking Part 2 - Photo 2 -->
+      <section class="slide">
+        <h2>FCE Speaking Part 2: Photo 2</h2>
+        <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Part2Photo2.png" alt="Split image: Cowboys working cattle and fisherman hauling nets">
+        <p><strong>Question:</strong> <em>What might the people enjoy about their lifestyles?</em></p>
+        <div class="content-box">
+          <p><strong>Task:</strong> Work with a partner. Compare the two photos. Discuss what each person might enjoy about their lifestyle.</p>
+          <p><strong>Things to consider:</strong></p>
+          <ul>
+            <li>Connection with nature or animals</li>
+            <li>Physical activity and health</li>
+            <li>Sense of achievement</li>
+            <li>Freedom and independence</li>
+            <li>Community and tradition</li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: FCE Speaking Part 2 - Language Support -->
+      <section class="slide">
+        <h2>FCE Speaking Part 2: Language Support</h2>
+        <p>Use these expressions to compare photos, speculate, and give opinions.</p>
+        <div class="practice-grid">
+          <div class="col">
+            <h4>Comparing</h4>
+            <ul>
+              <li><em>Both photos show...</em></li>
+              <li><em>In the first photo..., whereas in the second...</em></li>
+              <li><em>The main difference is...</em></li>
+              <li><em>Unlike the first photo, the second...</em></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Speculating</h4>
+            <ul>
+              <li><em>She might find it difficult to...</em></li>
+              <li><em>They could be enjoying...</em></li>
+              <li><em>It seems that...</em></li>
+              <li><em>I would imagine that...</em></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Giving Opinions</h4>
+            <ul>
+              <li><em>In my opinion...</em></li>
+              <li><em>I think that...</em></li>
+              <li><em>From my point of view...</em></li>
+              <li><em>It strikes me that...</em></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4>Hypothesising</h4>
+            <ul>
+              <li><em>If I were in that situation...</em></li>
+              <li><em>It's possible that...</em></li>
+              <li><em>They might have to...</em></li>
+              <li><em>I suppose that...</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Reflection and Error Correction -->
+      <section class="slide">
+        <h2>Reflection and Error Correction</h2>
+        <p><strong>Self-check questions:</strong></p>
+        <ul>
+          <li>Can I use adverbs of frequency correctly in my sentences?</li>
+          <li>Can I use <em>used to</em> to talk about past habits and states?</li>
+          <li>Can I use <em>would</em> for past repeated actions?</li>
+          <li>Can I use <em>be used to</em> and <em>get used to</em> correctly?</li>
+          <li>Can I compare and speculate about photos in FCE Speaking Part 2?</li>
+        </ul>
+        <div class="content-box">
+          <p style="font-weight: 600; color: #fdc20a;">Common Errors to Avoid</p>
+          <ul>
+            <li><strong>Incorrect:</strong> <em>I used to go to the gym, but now I am used to go at home.</em> → <strong>Correct:</strong> <em>I used to go to the gym, but now I am used to going at home.</em></li>
+            <li><strong>Incorrect:</strong> <em>I would have a car when I was young.</em> → <strong>Correct:</strong> <em>I used to have a car when I was young.</em> (state, not action)</li>
+            <li><strong>Incorrect:</strong> <em>She get used to the new job quickly.</em> → <strong>Correct:</strong> <em>She got used to the new job quickly.</em></li>
+          </ul>
+        </div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: Teacher Notes -->
+      <section class="slide teacher-notes">
+        <h3 style="font-size: 1.6rem; color: #fdc20a; border-bottom: 3px solid #fdc20a; padding-bottom: 6px;">Teacher Notes: Lifestyles</h3>
+
+        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Aims</h4>
+        <ul>
+          <li>Main aim: Students will be able to discuss daily routines and lifestyles using adverbs of frequency, <em>used to</em>, <em>would</em>, <em>be used to</em>, and <em>get used to</em>.</li>
+          <li>Sub-aims: Students will practise FCE Speaking Part 1 and Part 2 tasks. Students will develop strategies for comparing and speculating about photos.</li>
+          <li>Level: B2</li>
+          <li>Timing: 120 minutes (2 hours)</li>
+        </ul>
+
+        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Procedure</h4>
+        <ol>
+          <li><strong>Icebreaker / Title (10-12 min):</strong> Introduce the topic. Students discuss the Part 1 questions with a partner. Elicit answers from the class. Note target grammar naturally.</li>
+          <li><strong>Grammar: Adverbs of Frequency (8-10 min):</strong> Present form and position. Students create their own sentences about their routines.</li>
+          <li><strong>Grammar: Used to with Photo (10-12 min):</strong> Present the photo. Elicit sentences about the man's past and present. Complete controlled practice. Then move to free practice with partners.</li>
+          <li><strong>Grammar: Would for Past Habits (8-10 min):</strong> Present form and contrast with <em>used to</em>. Focus on actions vs. states.</li>
+          <li><strong>Grammar: Be Used to / Get Used to (8-10 min):</strong> Present form and contrast with <em>used to</em>. Practice with examples from daily life.</li>
+          <li><strong>Grammar Comparison Table (5-7 min):</strong> Review all structures. Clarify common confusions. Students ask questions.</li>
+          <li><strong>FCE Speaking Part 2: Photo 1 (12-15 min):</strong> Introduce the task. Students compare the two photos and discuss difficulties. Use speculating language. Teacher models first.</li>
+          <li><strong>FCE Speaking Part 2: Photo 2 (12-15 min):</strong> Repeat with second photo. Focus on enjoyment and positive aspects. Encourage detailed comparisons.</li>
+          <li><strong>Language Support (5-7 min):</strong> Review key expressions. Students practise using them in new sentences.</li>
+          <li><strong>Reflection and Error Correction (8-10 min):</strong> Review common errors. Self-check questions. Address any persistent issues.</li>
+        </ol>
+
+        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Answers for Controlled Practice (Slide 5)</h4>
+        <ul>
+          <li><strong>1.</strong> used to ride / takes</li>
+          <li><strong>2.</strong> used to have / has</li>
+          <li><strong>3.</strong> didn't use to take</li>
+          <li><strong>4.</strong> used to go / commutes</li>
+          <li><strong>5.</strong> Did ... use to ride</li>
+        </ul>
+
+        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Checking Questions</h4>
+        <ul>
+          <li>What is the difference between <em>used to</em> and <em>would</em>?</li>
+          <li>What is the difference between <em>used to</em> and <em>be used to</em>?</li>
+          <li>How do we form <em>get used to</em>?</li>
+          <li>How do we compare two photos in FCE Speaking Part 2?</li>
+          <li>What language can we use to speculate?</li>
+        </ul>
+
+        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Likely Errors</h4>
+        <ul>
+          <li><strong>Confusing <em>used to</em> and <em>be used to</em>:</strong> <em>I used to live there.</em> (past) vs. <em>I am used to living there.</em> (present accustomed)</li>
+          <li><strong>Using <em>would</em> for states:</strong> <em>I would have a dog.</em> (incorrect) → <em>I used to have a dog.</em> (correct)</li>
+          <li><strong>Forgetting the gerund after <em>be/get used to</em>:</strong> <em>I am used to work late.</em> (incorrect) → <em>I am used to working late.</em> (correct)</li>
+          <li><strong>Using present simple for past habits:</strong> <em>I always go to the beach when I was young.</em> (incorrect) → <em>I used to go to the beach when I was young.</em> (correct)</li>
+        </ul>
+
+        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Extension Ideas</h4>
+        <ul>
+          <li><strong>Writing extension:</strong> Students write a paragraph comparing their current lifestyle with their lifestyle five years ago.</li>
+          <li><strong>Speaking extension:</strong> Full FCE Speaking Part 2 mock test with timer and feedback.</li>
+          <li><strong>Listening extension:</strong> Find a podcast or video about different lifestyles and discuss.</li>
+          <li><strong>Vocabulary building:</strong> Expand lifestyle vocabulary (e.g., commute, schedule, work-life balance, chores).</li>
+        </ul>
+
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      function initNavigation() {
+        var container = document.getElementById('slides');
+        var slides = document.querySelectorAll('.slide');
+        var totalSlides = slides.length;
+        var currentIndex = 0;
+
+        // Find the active slide index
+        slides.forEach(function(slide, index) {
+          if (slide.classList.contains('active')) {
+            currentIndex = index;
+          }
+        });
+
+        // Function to go to a specific slide
+        function goToSlide(index) {
+          if (index < 0 || index >= totalSlides) return;
+          if (!container) return;
+
+          // Get the correct width of the container (unscaled)
+          var slideWidth = container.offsetWidth;
+
+          // Apply translation
+          container.style.transition = 'transform 0.4s ease-in-out';
+          container.style.transform = 'translateX(-' + (index * slideWidth) + 'px)';
+
+          // Update active class
+          slides.forEach(function(s) {
+            s.classList.remove('active');
+          });
+          slides[index].classList.add('active');
+
+          currentIndex = index;
+        }
+
+        // Navigation functions
+        function nextSlide() {
+          if (currentIndex < totalSlides - 1) {
+            goToSlide(currentIndex + 1);
+          }
+        }
+
+        function prevSlide() {
+          if (currentIndex > 0) {
+            goToSlide(currentIndex - 1);
+          }
+        }
+
+        // Get all navigation buttons
+        var prevButtons = document.querySelectorAll('.slide-prev');
+        var nextButtons = document.querySelectorAll('.slide-next');
+
+        // Attach click events
+        prevButtons.forEach(function(button) {
+          button.addEventListener('click', function(e) {
+            e.stopPropagation();
+            prevSlide();
+          });
+        });
+
+        nextButtons.forEach(function(button) {
+          button.addEventListener('click', function(e) {
+            e.stopPropagation();
+            nextSlide();
+          });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+            e.preventDefault();
+            nextSlide();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            prevSlide();
+          }
+        });
+
+        // Touch swipe
+        var startX = 0;
+        var startY = 0;
+
+        document.addEventListener('touchstart', function(e) {
+          startX = e.changedTouches[0].screenX;
+          startY = e.changedTouches[0].screenY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+          var endX = e.changedTouches[0].screenX;
+          var endY = e.changedTouches[0].screenY;
+          var diffX = startX - endX;
+          var diffY = startY - endY;
+
+          if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+            if (diffX > 0) {
+              nextSlide();
+            } else {
+              prevSlide();
+            }
+          }
+        });
+
+        // Handle window resize
+        var resizeTimer;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function() {
+            if (container) {
+              var slideWidth = container.offsetWidth;
+              container.style.transition = 'none';
+              container.style.transform = 'translateX(-' + (currentIndex * slideWidth) + 'px)';
+              container.offsetHeight;
+              container.style.transition = 'transform 0.4s ease-in-out';
+            }
+          }, 200);
+        });
+
+        // Initial positioning
+        if (container) {
+          var initialWidth = container.offsetWidth;
+          container.style.transform = 'translateX(-' + (currentIndex * initialWidth) + 'px)';
+        }
+
+        // Update position on window load
+        window.addEventListener('load', function() {
+          if (container) {
+            var slideWidth = container.offsetWidth;
+            container.style.transition = 'none';
+            container.style.transform = 'translateX(-' + (currentIndex * slideWidth) + 'px)';
+            container.offsetHeight;
+            container.style.transition = 'transform 0.4s ease-in-out';
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initNavigation);
+      } else {
+        initNavigation();
+      }
+    })();
+  </script>
+</body>
+</html>
