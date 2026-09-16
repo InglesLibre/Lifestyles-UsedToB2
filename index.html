@@ -183,6 +183,86 @@
       border-bottom: none;
     }
 
+    /* ===== Interactive Elements ===== */
+    .match-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .match-item select {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 2px solid rgba(255,255,255,0.2);
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: rgba(255,255,255,0.95);
+      color: #1a2a3a;
+      min-width: 140px;
+    }
+    .match-item select.correct {
+      border-color: #40916c;
+      background: #d8f3dc;
+    }
+    .match-item select.incorrect {
+      border-color: #f70000;
+      background: #fdd0d0;
+    }
+    .match-item .number {
+      font-weight: 700;
+      color: #fdc20a;
+      min-width: 25px;
+      font-size: 1rem;
+    }
+    .match-item span {
+      font-size: 1rem;
+      color: #e6f0f7;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .btn-check {
+      background: #fdc20a;
+      color: #065e93;
+      border: none;
+      padding: 8px 26px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-check:hover { background: #e6b008; }
+    .btn-check:active { transform: scale(0.96); }
+    .btn-reset {
+      background: #c94a4a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 26px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-reset:hover { background: #b03a3a; }
+    .btn-reset:active { transform: scale(0.96); }
+
+    .feedback-text {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #e6f0f7;
+    }
+    .feedback-text .correct { color: #40916c; font-weight: 600; }
+    .feedback-text .incorrect { color: #f70000; }
+
     /* Navigation buttons - fixed at bottom of each slide */
     .slide .slide-nav {
       margin-top: auto;
@@ -235,6 +315,8 @@
       .slide .practice-grid { grid-template-columns: 1fr; }
       .slide .slide-nav button { padding: 6px 16px; font-size: 0.85rem; min-width: 80px; }
       .slide img { max-height: 120px; }
+      .match-item { flex-direction: column; align-items: stretch; }
+      .match-item select { min-width: auto; width: 100%; }
     }
     @media (max-width: 480px) {
       .presentation { padding: 8px 10px; }
@@ -322,7 +404,23 @@
         </div>
       </section>
 
-      <!-- SLIDE 4: Grammar Focus - Used to (with photo) -->
+      <!-- SLIDE 4: Interactive Practice - Adverbs of Frequency -->
+      <section class="slide">
+        <h2>Practice: Adverbs of Frequency</h2>
+        <p>Complete each sentence with the correct adverb of frequency.</p>
+        <div id="adverbActivity"></div>
+        <div class="btn-row">
+          <button class="btn-check" id="checkAdverb">Check Answers</button>
+          <button class="btn-reset" id="resetAdverb">Reset</button>
+        </div>
+        <div class="feedback-text" id="adverbFeedback"></div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Grammar Focus - Used to (with photo) -->
       <section class="slide">
         <h2>Grammar Focus: Used to</h2>
         <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Lifestyles2.png" alt="Same person as a boy riding a bike and as a man riding a train to work">
@@ -350,32 +448,23 @@
         </div>
       </section>
 
-      <!-- SLIDE 5: Used to - Controlled Practice -->
+      <!-- SLIDE 6: Interactive Practice - Used to -->
       <section class="slide">
-        <h2>Used to: Controlled Practice</h2>
-        <p>Look at the photo of the man. Complete the sentences using <strong>used to</strong> or the present simple.</p>
-        <div class="content-box">
-          <p><strong>1.</strong> He __________ (ride) a bike to school, but now he __________ (take) the train.</p>
-          <p><strong>2.</strong> He __________ (have) a red bike. Now he __________ (have) a train pass.</p>
-          <p><strong>3.</strong> He __________ (not / take) the train when he was a boy.</p>
-          <p><strong>4.</strong> He __________ (go) to school by bike every day. Now he __________ (commute) by train.</p>
-          <p><strong>5.</strong> __________ he __________ (ride) a bike to school when he was young?</p>
+        <h2>Practice: Used to</h2>
+        <p>Complete the sentences with the correct form of <strong>used to</strong> or the present simple.</p>
+        <div id="usedToActivity"></div>
+        <div class="btn-row">
+          <button class="btn-check" id="checkUsedTo">Check Answers</button>
+          <button class="btn-reset" id="resetUsedTo">Reset</button>
         </div>
-        <div class="highlight-box">
-          <p style="font-weight: 600; color: #fdc20a;">Now write three sentences about your own past habits:</p>
-          <ul>
-            <li>I used to _________________________________.</li>
-            <li>I didn't use to _____________________________.</li>
-            <li>Did you use to ____________________________? Yes, I did. / No, I didn't.</li>
-          </ul>
-        </div>
+        <div class="feedback-text" id="usedToFeedback"></div>
         <div class="slide-nav">
           <button class="slide-prev">Previous</button>
           <button class="slide-next">Next</button>
         </div>
       </section>
 
-      <!-- SLIDE 6: Used to - Free Practice -->
+      <!-- SLIDE 7: Used to - Free Practice -->
       <section class="slide">
         <h2>Used to: Free Practice</h2>
         <p><strong>Task:</strong> Work with a partner. Look at the photo again. Discuss how the man's lifestyle has changed.</p>
@@ -413,7 +502,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: Grammar Focus - Would for Past Habits -->
+      <!-- SLIDE 8: Grammar Focus - Would for Past Habits -->
       <section class="slide">
         <h2>Grammar Focus: Would for Past Habits</h2>
         <p>We use <strong>would</strong> to talk about repeated actions in the past (not states).</p>
@@ -439,7 +528,23 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: Grammar Focus - Be Used to / Get Used to -->
+      <!-- SLIDE 9: Interactive Practice - Would vs Used to -->
+      <section class="slide">
+        <h2>Practice: Would vs Used to</h2>
+        <p>Choose the correct option for each sentence.</p>
+        <div id="wouldActivity"></div>
+        <div class="btn-row">
+          <button class="btn-check" id="checkWould">Check Answers</button>
+          <button class="btn-reset" id="resetWould">Reset</button>
+        </div>
+        <div class="feedback-text" id="wouldFeedback"></div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Grammar Focus - Be Used to / Get Used to -->
       <section class="slide">
         <h2>Grammar Focus: Be Used to / Get Used to</h2>
         <p><strong>Be used to</strong> = accustomed to (a state). <strong>Get used to</strong> = become accustomed to (a process).</p>
@@ -466,7 +571,23 @@
         </div>
       </section>
 
-      <!-- SLIDE 9: Grammar Comparison Table -->
+      <!-- SLIDE 11: Interactive Practice - Be/Get Used to -->
+      <section class="slide">
+        <h2>Practice: Be Used to / Get Used to</h2>
+        <p>Complete each sentence with the correct form of <strong>be used to</strong> or <strong>get used to</strong>.</p>
+        <div id="beUsedToActivity"></div>
+        <div class="btn-row">
+          <button class="btn-check" id="checkBeUsedTo">Check Answers</button>
+          <button class="btn-reset" id="resetBeUsedTo">Reset</button>
+        </div>
+        <div class="feedback-text" id="beUsedToFeedback"></div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Grammar Comparison Table -->
       <section class="slide">
         <h2>Grammar Comparison</h2>
         <table>
@@ -518,7 +639,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: FCE Speaking Part 2 - Photo 1 -->
+      <!-- SLIDE 13: FCE Speaking Part 2 - Photo 1 -->
       <section class="slide">
         <h2>FCE Speaking Part 2: Photo 1</h2>
         <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Part2Photo1.png" alt="Split image: Woman eating at desk and fashion model on runway">
@@ -540,7 +661,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 11: FCE Speaking Part 2 - Photo 2 -->
+      <!-- SLIDE 14: FCE Speaking Part 2 - Photo 2 -->
       <section class="slide">
         <h2>FCE Speaking Part 2: Photo 2</h2>
         <img src="https://raw.githubusercontent.com/InglesLibre/ImageRepo/main/Part2Photo2.png" alt="Split image: Cowboys working cattle and fisherman hauling nets">
@@ -562,7 +683,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 12: FCE Speaking Part 2 - Language Support -->
+      <!-- SLIDE 15: FCE Speaking Part 2 - Language Support -->
       <section class="slide">
         <h2>FCE Speaking Part 2: Language Support</h2>
         <p>Use these expressions to compare photos, speculate, and give opinions.</p>
@@ -610,7 +731,23 @@
         </div>
       </section>
 
-      <!-- SLIDE 13: Reflection and Error Correction -->
+      <!-- SLIDE 16: Interactive Practice - Part 2 Language -->
+      <section class="slide">
+        <h2>Practice: Part 2 Language</h2>
+        <p>Complete each sentence with the correct phrase for comparing or speculating.</p>
+        <div id="part2LanguageActivity"></div>
+        <div class="btn-row">
+          <button class="btn-check" id="checkPart2Language">Check Answers</button>
+          <button class="btn-reset" id="resetPart2Language">Reset</button>
+        </div>
+        <div class="feedback-text" id="part2LanguageFeedback"></div>
+        <div class="slide-nav">
+          <button class="slide-prev">Previous</button>
+          <button class="slide-next">Next</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 17: Reflection and Error Correction -->
       <section class="slide">
         <h2>Reflection and Error Correction</h2>
         <p><strong>Self-check questions:</strong></p>
@@ -635,7 +772,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 14: Teacher Notes -->
+      <!-- SLIDE 18: Teacher Notes -->
       <section class="slide teacher-notes">
         <h3 style="font-size: 1.6rem; color: #fdc20a; border-bottom: 3px solid #fdc20a; padding-bottom: 6px;">Teacher Notes: Lifestyles</h3>
 
@@ -651,24 +788,28 @@
         <ol>
           <li><strong>Icebreaker / Title (10-12 min):</strong> Introduce the topic. Students discuss the Part 1 questions with a partner. Elicit answers from the class. Note target grammar naturally.</li>
           <li><strong>Grammar: Adverbs of Frequency (8-10 min):</strong> Present form and position. Students create their own sentences about their routines.</li>
-          <li><strong>Grammar: Used to with Photo (10-12 min):</strong> Present the photo. Elicit sentences about the man's past and present. Complete controlled practice. Then move to free practice with partners.</li>
+          <li><strong>Interactive Practice: Adverbs (5-7 min):</strong> Complete the gap-fill activity. Check answers.</li>
+          <li><strong>Grammar: Used to with Photo (10-12 min):</strong> Present the photo. Elicit sentences about the man's past and present.</li>
+          <li><strong>Interactive Practice: Used to (5-7 min):</strong> Complete the gap-fill activity. Check answers.</li>
+          <li><strong>Free Practice: Used to (8-10 min):</strong> Students discuss how their lifestyle has changed with a partner.</li>
           <li><strong>Grammar: Would for Past Habits (8-10 min):</strong> Present form and contrast with <em>used to</em>. Focus on actions vs. states.</li>
-          <li><strong>Grammar: Be Used to / Get Used to (8-10 min):</strong> Present form and contrast with <em>used to</em>. Practice with examples from daily life.</li>
-          <li><strong>Grammar Comparison Table (5-7 min):</strong> Review all structures. Clarify common confusions. Students ask questions.</li>
-          <li><strong>FCE Speaking Part 2: Photo 1 (12-15 min):</strong> Introduce the task. Students compare the two photos and discuss difficulties. Use speculating language. Teacher models first.</li>
-          <li><strong>FCE Speaking Part 2: Photo 2 (12-15 min):</strong> Repeat with second photo. Focus on enjoyment and positive aspects. Encourage detailed comparisons.</li>
+          <li><strong>Interactive Practice: Would vs Used to (5-7 min):</strong> Complete the activity. Check answers.</li>
+          <li><strong>Grammar: Be Used to / Get Used to (8-10 min):</strong> Present form and contrast with <em>used to</em>.</li>
+          <li><strong>Interactive Practice: Be/Get Used to (5-7 min):</strong> Complete the gap-fill activity. Check answers.</li>
+          <li><strong>Grammar Comparison Table (5-7 min):</strong> Review all structures. Clarify common confusions.</li>
+          <li><strong>FCE Speaking Part 2: Photo 1 (12-15 min):</strong> Introduce the task. Students compare the two photos and discuss difficulties.</li>
+          <li><strong>FCE Speaking Part 2: Photo 2 (12-15 min):</strong> Repeat with second photo. Focus on enjoyment and positive aspects.</li>
           <li><strong>Language Support (5-7 min):</strong> Review key expressions. Students practise using them in new sentences.</li>
-          <li><strong>Reflection and Error Correction (8-10 min):</strong> Review common errors. Self-check questions. Address any persistent issues.</li>
+          <li><strong>Interactive Practice: Part 2 Language (5-7 min):</strong> Complete the activity. Check answers.</li>
+          <li><strong>Reflection and Error Correction (8-10 min):</strong> Review common errors. Self-check questions.</li>
         </ol>
 
-        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Answers for Controlled Practice (Slide 5)</h4>
-        <ul>
-          <li><strong>1.</strong> used to ride / takes</li>
-          <li><strong>2.</strong> used to have / has</li>
-          <li><strong>3.</strong> didn't use to take</li>
-          <li><strong>4.</strong> used to go / commutes</li>
-          <li><strong>5.</strong> Did ... use to ride</li>
-        </ul>
+        <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Answers</h4>
+        <p><strong>Adverbs Practice:</strong> 1-always, 2-usually, 3-sometimes, 4-rarely, 5-never, 6-often</p>
+        <p><strong>Used to Practice:</strong> 1-used to ride / takes, 2-used to have / has, 3-didn't use to take, 4-used to go / commutes, 5-Did...use to ride</p>
+        <p><strong>Would vs Used to:</strong> 1-used to, 2-would, 3-used to, 4-would, 5-used to, 6-would</p>
+        <p><strong>Be/Get Used to:</strong> 1-is used to, 2-am getting used to, 3-are used to, 4-will get used to, 5-got used to, 6-are used to</p>
+        <p><strong>Part 2 Language:</strong> 1-In the first photo... whereas in the second, 2-She might find it difficult to, 3-In my opinion, 4-If I were in that situation</p>
 
         <h4 style="color: #fdc20a; font-size: 1.2rem; margin-top: 10px;">Checking Questions</h4>
         <ul>
@@ -840,10 +981,169 @@
         });
       }
 
+      // ===== INTERACTIVE ACTIVITIES =====
+      function createDropdownActivity(containerId, data, correctAnswers, checkBtnId, resetBtnId, feedbackId) {
+        var container = document.getElementById(containerId);
+        var selects = [];
+
+        container.innerHTML = '';
+
+        data.forEach(function(item, index) {
+          var wrapper = document.createElement('div');
+          wrapper.className = 'match-item';
+
+          var numberSpan = document.createElement('span');
+          numberSpan.className = 'number';
+          numberSpan.textContent = (index + 1) + '.';
+          wrapper.appendChild(numberSpan);
+
+          var span = document.createElement('span');
+          span.innerHTML = item.prompt;
+          wrapper.appendChild(span);
+
+          var select = document.createElement('select');
+          select.id = containerId + '_' + index;
+
+          var option = document.createElement('option');
+          option.value = '';
+          option.textContent = 'Select...';
+          select.appendChild(option);
+
+          var shuffled = item.options.slice();
+          for (var j = shuffled.length - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var temp = shuffled[j];
+            shuffled[j] = shuffled[k];
+            shuffled[k] = temp;
+          }
+
+          shuffled.forEach(function(opt) {
+            var optEl = document.createElement('option');
+            optEl.value = opt;
+            optEl.textContent = opt;
+            select.appendChild(optEl);
+          });
+
+          selects.push(select);
+          wrapper.appendChild(select);
+          container.appendChild(wrapper);
+        });
+
+        var checkBtn = document.getElementById(checkBtnId);
+        var resetBtn = document.getElementById(resetBtnId);
+        var feedback = document.getElementById(feedbackId);
+
+        checkBtn.addEventListener('click', function() {
+          var correct = 0;
+          selects.forEach(function(sel, idx) {
+            if (sel.value === correctAnswers[idx]) {
+              correct++;
+              sel.className = 'correct';
+            } else {
+              sel.className = 'incorrect';
+            }
+          });
+          feedback.innerHTML = '<p>You got <strong>' + correct + '</strong> out of ' + correctAnswers.length + ' correct.</p>';
+          feedback.style.display = 'block';
+          if (correct === correctAnswers.length) {
+            feedback.innerHTML += '<p style="color:#40916c;font-weight:600;">Perfect!</p>';
+          }
+        });
+
+        resetBtn.addEventListener('click', function() {
+          selects.forEach(function(sel) {
+            sel.value = '';
+            sel.className = '';
+          });
+          feedback.innerHTML = '';
+          feedback.style.display = 'none';
+        });
+      }
+
+      // Slide 4: Adverbs of Frequency
+      function initAdverb() {
+        var data = [
+          { prompt: 'I ________ drink coffee in the morning. (100%)', options: ['always', 'usually', 'sometimes'] },
+          { prompt: 'She ________ goes to the gym after work. (80%)', options: ['usually', 'sometimes', 'rarely'] },
+          { prompt: 'They ________ eat out on Fridays. (50%)', options: ['sometimes', 'always', 'never'] },
+          { prompt: 'He ________ arrives late. (10%)', options: ['rarely', 'often', 'always'] },
+          { prompt: 'We ________ miss our weekly meeting. (0%)', options: ['never', 'rarely', 'sometimes'] },
+          { prompt: 'I ________ travel for work. (70%)', options: ['often', 'never', 'rarely'] }
+        ];
+        var correctAnswers = ['always', 'usually', 'sometimes', 'rarely', 'never', 'often'];
+        createDropdownActivity('adverbActivity', data, correctAnswers, 'checkAdverb', 'resetAdverb', 'adverbFeedback');
+      }
+
+      // Slide 6: Used to
+      function initUsedTo() {
+        var data = [
+          { prompt: 'He ________ (ride) a bike to school, but now he ________ (take) the train.', options: ['used to ride / takes', 'rides / used to take', 'used to ride / took'] },
+          { prompt: 'He ________ (have) a red bike. Now he ________ (have) a train pass.', options: ['used to have / has', 'has / used to have', 'used to have / had'] },
+          { prompt: 'He ________ (not / take) the train when he was a boy.', options: ['didn\'t use to take', 'doesn\'t use to take', 'didn\'t used to take'] },
+          { prompt: 'He ________ (go) to school by bike every day. Now he ________ (commute) by train.', options: ['used to go / commutes', 'goes / used to commute', 'used to go / commuted'] },
+          { prompt: '________ he ________ (ride) a bike to school when he was young?', options: ['Did...use to ride', 'Does...use to ride', 'Did...used to ride'] }
+        ];
+        var correctAnswers = ['used to ride / takes', 'used to have / has', 'didn\'t use to take', 'used to go / commutes', 'Did...use to ride'];
+        createDropdownActivity('usedToActivity', data, correctAnswers, 'checkUsedTo', 'resetUsedTo', 'usedToFeedback');
+      }
+
+      // Slide 9: Would vs Used to
+      function initWould() {
+        var data = [
+          { prompt: 'I ________ have a car when I was young. (state)', options: ['used to', 'would', 'use to'] },
+          { prompt: 'I ________ drive to work every day. (action)', options: ['would', 'used to', 'use to'] },
+          { prompt: 'She ________ be a teacher. (state)', options: ['used to', 'would', 'use to'] },
+          { prompt: 'They ________ visit us every summer. (action)', options: ['would', 'used to', 'use to'] },
+          { prompt: 'He ________ live in London. (state)', options: ['used to', 'would', 'use to'] },
+          { prompt: 'We ________ go to the beach every weekend. (action)', options: ['would', 'used to', 'use to'] }
+        ];
+        var correctAnswers = ['used to', 'would', 'used to', 'would', 'used to', 'would'];
+        createDropdownActivity('wouldActivity', data, correctAnswers, 'checkWould', 'resetWould', 'wouldFeedback');
+      }
+
+      // Slide 11: Be/Get Used to
+      function initBeUsedTo() {
+        var data = [
+          { prompt: 'She ________ working long hours. (present state)', options: ['is used to', 'gets used to', 'used to'] },
+          { prompt: 'I ________ the new software. (becoming accustomed)', options: ['am getting used to', 'am used to', 'used to'] },
+          { prompt: 'They ________ the cold weather. (present state)', options: ['are used to', 'get used to', 'used to'] },
+          { prompt: 'He ________ the new routine. (future process)', options: ['will get used to', 'is used to', 'used to'] },
+          { prompt: 'She ________ the new job quickly. (past process)', options: ['got used to', 'is used to', 'used to'] },
+          { prompt: 'They ________ living in the city. (present state)', options: ['are used to', 'get used to', 'used to'] }
+        ];
+        var correctAnswers = ['is used to', 'am getting used to', 'are used to', 'will get used to', 'got used to', 'are used to'];
+        createDropdownActivity('beUsedToActivity', data, correctAnswers, 'checkBeUsedTo', 'resetBeUsedTo', 'beUsedToFeedback');
+      }
+
+      // Slide 16: Part 2 Language
+      function initPart2Language() {
+        var data = [
+          { prompt: '________, the woman is eating at her desk, whereas in the second, the model is on a runway.', options: ['In the first photo', 'In my opinion', 'If I were in that situation'] },
+          { prompt: '________ concentrate on her work with all the noise.', options: ['She might find it difficult to', 'In the first photo', 'Both photos show'] },
+          { prompt: '________, the cowboy lifestyle seems more fulfilling.', options: ['In my opinion', 'Both photos show', 'She might find it difficult to'] },
+          { prompt: '________, I would prefer the fisherman\'s lifestyle.', options: ['If I were in that situation', 'In my opinion', 'Both photos show'] }
+        ];
+        var correctAnswers = ['In the first photo', 'She might find it difficult to', 'In my opinion', 'If I were in that situation'];
+        createDropdownActivity('part2LanguageActivity', data, correctAnswers, 'checkPart2Language', 'resetPart2Language', 'part2LanguageFeedback');
+      }
+
+      // Initialize everything
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initNavigation);
+        document.addEventListener('DOMContentLoaded', function() {
+          initNavigation();
+          initAdverb();
+          initUsedTo();
+          initWould();
+          initBeUsedTo();
+          initPart2Language();
+        });
       } else {
         initNavigation();
+        initAdverb();
+        initUsedTo();
+        initWould();
+        initBeUsedTo();
+        initPart2Language();
       }
     })();
   </script>
